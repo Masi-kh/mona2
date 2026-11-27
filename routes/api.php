@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\FileController;
+use App\Http\Controllers\Api\FolderController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\SongController;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/songs/{song}/like', [SongController::class, 'unlike']);
     Route::post('/songs/{song}/download', [SongController::class, 'download'])
         ->middleware('throttle:10,1');
+    Route::post('/songs/{song}/folders', [FolderController::class, 'addSongToFolders']);
+
+    // Folders
+    Route::get('/folders', [FolderController::class, 'index']);
+    Route::post('/folders', [FolderController::class, 'store']);
+    Route::get('/folders/{folder}', [FolderController::class, 'show']);
+    Route::put('/folders/{folder}', [FolderController::class, 'update']);
+    Route::delete('/folders/{folder}', [FolderController::class, 'destroy']);
+    Route::post('/folders/{folder}/songs', [FolderController::class, 'addSongs']);
+    Route::delete('/folders/{folder}/songs/{song}', [FolderController::class, 'removeSong']);
 });
