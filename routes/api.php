@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\FolderController;
 use App\Http\Controllers\Api\FriendController;
 use App\Http\Controllers\Api\HomeController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\SongController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,10 @@ Route::get('/files/{file}', [FileController::class, 'show'])
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/home', [HomeController::class, 'index']);
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::get('/profile/songs', [ProfileController::class, 'songs']);
 
     // Songs
     Route::get('/songs', [SongController::class, 'index']);
