@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\FolderController;
+use App\Http\Controllers\Api\FriendController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\SongController;
 use Illuminate\Support\Facades\Route;
@@ -35,4 +36,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/folders/{folder}', [FolderController::class, 'destroy']);
     Route::post('/folders/{folder}/songs', [FolderController::class, 'addSongs']);
     Route::delete('/folders/{folder}/songs/{song}', [FolderController::class, 'removeSong']);
+
+    // Friends
+    Route::get('/friends', [FriendController::class, 'index']);
+    Route::get('/friends/search', [FriendController::class, 'search']);
+    Route::post('/friends/{user:public_id}', [FriendController::class, 'store']);
+    Route::delete('/friends/{user:public_id}', [FriendController::class, 'destroy']);
 });
